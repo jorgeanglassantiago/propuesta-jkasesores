@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J&amp;K Asesores · Prototipo 2 (enfocado en el cliente)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2544; --navy-2:#1b3a66; --gold:#b8913f; --gold-soft:#f3ead6;
+    --bg:#fbfaf7; --card:#fff; --ink:#18212f; --muted:#5b6575; --line:#e8e4da;
+    --ok:#1f7a55; --wa:#25d366;
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'Manrope', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(1140px,92%);margin:auto}
+  h1,h2,h3{font-family:var(--serif);line-height:1.1;font-weight:700;color:var(--navy)}
+  h2{font-size:clamp(2rem,3.8vw,2.8rem);margin-bottom:.6rem}
+  .kicker{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .sub{color:var(--muted);max-width:620px}
+  section{padding:5rem 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.4rem;border-radius:12px;font-weight:700;border:0;transition:.2s;font-size:.95rem}
+  .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(.95)}
+  .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-2)}
+  .btn-line{border:1.5px solid var(--line);background:#fff;color:var(--navy)}.btn-line:hover{border-color:var(--navy)}
+
+  .proto{background:var(--navy);color:#cfd8e6;font-size:.78rem;text-align:center;padding:.45rem}
+  .proto a{color:var(--gold-soft);text-decoration:underline}
+  .urgent{background:var(--gold-soft);color:var(--navy);font-size:.88rem;text-align:center;padding:.55rem;font-weight:600}
+  .urgent b{color:#8a5d12}
+
+  header{position:sticky;top:0;z-index:40;background:rgba(251,250,247,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+  .logo{display:flex;align-items:center;gap:.7rem}
+  .logo img{width:44px;height:44px;border-radius:50%}
+  .logo b{font-family:var(--serif);font-size:1.35rem;color:var(--navy)}
+  nav ul{display:flex;gap:1.6rem;list-style:none;font-size:.92rem;font-weight:600;color:var(--muted)}
+  nav a:hover{color:var(--navy)}
+
+  /* HERO / triaje */
+  .hero{padding:4rem 0 3rem}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.8rem);max-width:780px}
+  .hero .sub{font-size:1.1rem;margin:1rem 0 2rem}
+  .toggle{display:inline-flex;background:#efebe2;border-radius:12px;padding:4px;margin-bottom:1.4rem}
+  .toggle button{border:0;background:none;padding:.6rem 1.3rem;border-radius:9px;font-weight:700;color:var(--muted)}
+  .toggle button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .chip{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1rem 1.1rem;text-align:left;display:flex;gap:.8rem;align-items:center;transition:.15s;font-weight:600;color:var(--ink);font-size:.95rem}
+  .chip span{font-size:1.4rem}
+  .chip:hover{border-color:var(--gold)}
+  .chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  .result{margin-top:1.4rem;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:1.6rem;display:none;grid-template-columns:auto 1fr auto;gap:1.4rem;align-items:center;box-shadow:0 20px 40px -28px rgba(15,37,68,.45)}
+  .result.show{display:grid;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .result img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--gold)}
+  .result h3{font-size:1.6rem}
+  .result p{color:var(--muted);font-size:.95rem}
+  .result small{display:block;font-weight:700;color:var(--gold);margin-top:.3rem}
+  .result .acts{display:grid;gap:.5rem}
+
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+  .trust div{display:flex;gap:.7rem;align-items:center;font-weight:600;font-size:.92rem;color:var(--navy)}
+  .trust i{font-style:normal;width:38px;height:38px;border-radius:10px;background:var(--gold-soft);display:grid;place-items:center;flex:none}
+
+  /* Pasos */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem;position:relative}
+  .step::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:2.6rem;color:var(--gold);line-height:1}
+  .step h3{font-size:1.35rem;margin:.6rem 0 .3rem}
+  .step p{font-size:.9rem;color:var(--muted)}
+
+  /* Servicios */
+  .svc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+  .svc-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.8rem}
+  .svc-col h3{font-size:1.7rem;margin-bottom:1rem}
+  details{border-top:1px solid var(--line);padding:.9rem 0}
+  details:last-child{padding-bottom:0}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;color:var(--navy)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+
+  /* Equipo */
+  .team{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:2.5rem}
+  .member{text-align:center}
+  .member img{width:160px;height:160px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;box-shadow:0 0 0 4px var(--gold-soft),0 0 0 6px var(--gold)}
+  .member h3{font-size:1.3rem}
+  .member p{font-size:.85rem;color:var(--gold);font-weight:700;margin-bottom:.8rem}
+  .member .btn{padding:.6rem 1rem;font-size:.85rem}
+
+  /* FAQ + noticias */
+  .two{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.7rem}
+  .news-list a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.7rem;transition:.15s}
+  .news-list a:hover{border-color:var(--gold)}
+  .news-list time{font-size:.78rem;color:var(--muted)}
+  .news-list b{display:block;color:var(--navy)}
+
+  /* Contacto */
+  .contact{background:var(--navy);color:#fff;border-radius:24px;padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .contact h2{color:#fff}
+  .contact .sub{color:#c3cfe0}
+  .contact form{display:grid;gap:.8rem}
+  .contact input,.contact select,.contact textarea{width:100%;padding:.95rem 1rem;border-radius:10px;border:0;font:inherit;font-size:.95rem}
+  .contact textarea{min-height:100px}
+  .note{font-size:.78rem;color:#9fb0cc}
+  .quick{display:grid;gap:.7rem;margin-top:1.6rem}
+  .quick a{display:flex;gap:.8rem;align-items:center;background:rgba(255,255,255,.07);padding:.9rem 1rem;border-radius:12px;font-weight:600}
+
+  footer{padding:3rem 0 6rem;color:var(--muted);font-size:.88rem;text-align:center}
+
+  .mbar{display:none}
+  @media (max-width:900px){
+    nav ul{display:none}
+    .chips{grid-template-columns:1fr 1fr}
+    .result{grid-template-columns:1fr;text-align:center}
+    .result img{margin:auto}
+    .trust,.steps,.team-grid{grid-template-columns:1fr 1fr}
+    .svc-wrap,.two,.contact{grid-template-columns:1fr}
+    .contact{padding:2rem}
+    .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+    .mbar a{padding:.8rem .3rem;text-align:center;font-size:.78rem;font-weight:700;color:var(--navy)}
+    .mbar a span{display:block;font-size:1.2rem}
+    .mbar a.wa{background:var(--wa);color:#fff}
+    .nav .btn{display:none}
+  }
+  @media (max-width:520px){ .chips,.trust,.steps{grid-template-columns:1fr} .team-grid{grid-template-columns:1fr 1fr} .member img{width:120px;height:120px} }
+</style>
+</head>
+<body>
+
+<div class="proto">PROTOTIPO 2 · Versión enfocada en el cliente · datos de contacto referenciales · <a href="../">ver prototipo 1</a></div>
+<div class="urgent">¿Tienes una urgencia legal (detención, intervención, notificación)? <b>Llámanos ahora: +51 900 000 000</b></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="https://jkasesores.com.pe/wp-content/uploads/2026/06/cropped-LOGO-JK-ASESORES.png" alt="J&amp;K Asesores"><b>J&amp;K Asesores</b></a>
+    <nav><ul>
+      <li><a href="#ayuda">¿Cómo te ayudamos?</a></li>
+      <li><a href="#proceso">Cómo trabajamos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#equipo">Abogados</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul></nav>
+    <a href="#contacto" class="btn btn-navy">Consulta tu caso</a>
+  </div>
+</header>
+
+<!-- HERO con triaje -->
+<section class="hero" id="ayuda">
+  <div class="wrap">
+    <span class="kicker">Asesoría legal y estratégica · Lima, Perú</span>
+    <h1>Cuéntanos qué necesitas resolver y te orientamos con el especialista indicado</h1>
+    <p class="sub">Elige tu situación. Te mostramos qué área te atiende y puedes escribirnos al instante, sin formularios largos.</p>
+
+    <div class="toggle" role="tablist">
+      <button class="on" data-mode="personas">Soy persona</button>
+      <button data-mode="empresas">Soy empresa / institución</button>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <div class="result" id="result" aria-live="polite">
+      <img id="r-img" src="" alt="">
+      <div>
+        <span class="kicker" id="r-area"></span>
+        <h3 id="r-title"></h3>
+        <p id="r-desc"></p>
+        <small id="r-who"></small>
+      </div>
+      <div class="acts">
+        <a class="btn btn-wa" id="r-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-line" href="#contacto">Dejar mis datos</a>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div><i>🔒</i>Confidencialidad total</div>
+      <div><i>⚖️</i>Equipo multidisciplinario</div>
+      <div><i>🛡️</i>Enfoque preventivo</div>
+      <div><i>🤝</i>Trato cercano y claro</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" style="padding-top:2rem">
+  <div class="wrap">
+    <span class="kicker">Cómo trabajamos</span>
+    <h2>Un proceso simple, sin sorpresas</h2>
+    <p class="sub">Sabrás en todo momento en qué etapa está tu caso.</p>
+    <div class="steps">
+      <div class="step"><h3>Nos cuentas tu caso</h3><p>Por WhatsApp, llamada o formulario. Tu información es confidencial.</p></div>
+      <div class="step"><h3>Evaluación inicial</h3><p>Un especialista revisa tu situación y los documentos que tengas.</p></div>
+      <div class="step"><h3>Propuesta clara</h3><p>Te explicamos la estrategia, los plazos y los honorarios antes de empezar.</p></div>
+      <div class="step"><h3>Te acompañamos</h3><p>Seguimiento constante hasta resolver tu caso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" style="padding-top:1rem">
+  <div class="wrap">
+    <span class="kicker">Servicios</span>
+    <h2>¿En qué podemos ayudarte?</h2>
+    <div class="svc-wrap">
+      <div class="svc-col">
+        <h3>Para personas</h3>
+        <details open><summary>Defensa penal</summary><p>Denuncias, investigaciones fiscales y procesos penales. Defensa desde el primer momento.</p></details>
+        <details><summary>Problemas laborales</summary><p>Despidos, beneficios sociales y conflictos con el empleador.</p></details>
+        <details><summary>Derecho civil y familia</summary><p>Contratos, deudas, propiedades y sucesiones.</p></details>
+        <details><summary>Trámites con el Estado</summary><p>Procedimientos administrativos, multas y reclamos ante entidades públicas.</p></details>
+      </div>
+      <div class="svc-col">
+        <h3>Para empresas e instituciones</h3>
+        <details open><summary>Derecho corporativo y penal empresarial</summary><p>Constitución, contratos, gobierno corporativo y prevención de delitos corporativos.</p></details>
+        <details><summary>Compliance y transformación digital</summary><p>Programas de cumplimiento y procesos digitales seguros.</p></details>
+        <details><summary>Seguridad y evaluación de riesgos</summary><p>Poligrafía, diagnóstico de vulnerabilidades y seguridad digital.</p></details>
+        <details><summary>Tributaria y due diligence</summary><p>Revisión tributaria y auditoría legal antes de invertir.</p></details>
+        <details><summary>Estrategia, crisis y capacitación</summary><p>Planes estratégicos, gestión de crisis, liderazgo y capacitación de equipos.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="team" id="equipo">
+  <div class="wrap">
+    <span class="kicker">Nuestro equipo</span>
+    <h2>Habla directamente con un especialista</h2>
+    <p class="sub">Cada caso lo lleva un profesional con experiencia en tu tema.</p>
+    <div class="team-grid" id="team"></div>
+  </div>
+</section>
+
+<!-- FAQ + NOTICIAS -->
+<section id="faq">
+  <div class="wrap two">
+    <div class="faq">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+      <p class="sub" style="margin-bottom:1.4rem">Respuestas referenciales, a validar con la firma.</p>
+      <details><summary>¿Cómo empiezo si no sé qué tipo de abogado necesito?</summary><p>Elige tu situación al inicio de la página o escríbenos por WhatsApp. Nosotros derivamos tu caso al especialista indicado.</p></details>
+      <details><summary>¿Mi información es confidencial?</summary><p>Sí. Todo lo que nos cuentes está protegido por el secreto profesional.</p></details>
+      <details><summary>¿Qué documentos debo tener a la mano?</summary><p>DNI y cualquier documento relacionado: notificaciones, contratos, boletas o resoluciones. Si no los tienes, igual podemos orientarte.</p></details>
+      <details><summary>¿Cuánto cuesta el servicio?</summary><p>Depende del caso. Después de la evaluación inicial recibes una propuesta con honorarios claros antes de empezar.</p></details>
+      <details><summary>¿Atienden a empresas e instituciones públicas?</summary><p>Sí. Tenemos servicios de asesoría, compliance, seguridad y capacitación para organizaciones públicas y privadas.</p></details>
+    </div>
+    <div class="news-list">
+      <span class="kicker">Actualidad legal</span>
+      <h2>Últimas notas</h2>
+      <p class="sub" style="margin-bottom:1.4rem">Lo que cambió en la norma, explicado simple.</p>
+      <a href="#"><time>30 oct 2025</time><b>Reformas en delitos corporativos</b></a>
+      <a href="#"><time>22 oct 2025</time><b>Delitos informáticos y seguridad digital</b></a>
+      <a href="#"><time>25 sep 2025</time><b>Criminalidad sistemática: nueva figura penal</b></a>
+      <a href="#"><time>12 sep 2025</time><b>Teletrabajo en el marco legal</b></a>
+      <a href="#" style="text-align:center;font-weight:700;color:var(--gold)">Ver todas las noticias →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="kicker">Contacto</span>
+        <h2>Déjanos tus datos y te llamamos</h2>
+        <p class="sub">Solo necesitamos lo básico. Un especialista te contactará.</p>
+        <div class="quick">
+          <a href="#" id="wa-main"><span>💬</span>WhatsApp: +51 900 000 000</a>
+          <a href="tel:+51900000000"><span>📞</span>Llamar: +51 900 000 000</a>
+          <a href="#"><span>✉️</span>contacto@jkasesores.com.pe</a>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Recibido ✓ Te contactaremos pronto'">
+        <input placeholder="Tu nombre" required>
+        <input type="tel" placeholder="Tu celular" required>
+        <select id="f-area"><option value="">¿Sobre qué es tu consulta? (opcional)</option></select>
+        <textarea placeholder="Cuéntanos brevemente (opcional)"></textarea>
+        <button class="btn btn-wa" type="submit" style="background:var(--gold)">Quiero que me contacten</button>
+        <p class="note">Al enviar aceptas que te contactemos sobre tu consulta.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 J&amp;K Asesores E.I.R.L. · Firma jurídica y de consultoría empresarial · Prototipo de rediseño
+</footer>
+
+<div class="mbar">
+  <a href="tel:+51900000000"><span>📞</span>Llamar</a>
+  <a href="#ayuda"><span>🧭</span>Mi caso</a>
+  <a href="#" class="wa" id="wa-bar"><span>💬</span>WhatsApp</a>
+</div>
+
+<script>
+const IMG = 'https://jkasesores.com.pe/wp-content/uploads/2026/07/';
+const WA = '51900000000'; // número referencial
+const team = {
+  roxana: { n:'Roxana Castro', r:'Abogada Penalista', img:IMG+'Roxana-Castro.png' },
+  jose:   { n:'José Luis Fernández Latorre', r:'Abogado Constitucionalista', img:IMG+'JoseLuis-Fernandez.png' },
+  maria:  { n:'María Alejandra Trujillo M.', r:'Consultora Política Internacional', img:IMG+'Alejandra-Trujillo.png' },
+  carlos: { n:'Carlos Fernández', r:'Psicólogo Organizacional', img:IMG+'Carlos-Fernandez.png' }
+};
+const cases = {
+  personas: [
+    { i:'🚨', t:'Me denunciaron o me citó la fiscalía', a:'Defensa penal', d:'Te acompañamos desde la primera citación para proteger tus derechos.', w:'roxana' },
+    { i:'💼', t:'Me despidieron o no me pagan', a:'Derecho laboral', d:'Revisamos tu caso y calculamos lo que te corresponde.', w:'jose' },
+    { i:'🏠', t:'Problema con un contrato o propiedad', a:'Derecho civil', d:'Contratos, deudas, alquileres y propiedades.', w:'jose' },
+    { i:'🏛️', t:'Trámite, multa o reclamo al Estado', a:'Derecho administrativo', d:'Te ayudamos a presentar recursos y defender tus derechos frente a entidades públicas.', w:'jose' },
+    { i:'💻', t:'Fui víctima de fraude digital', a:'Delitos informáticos', d:'Orientación para denunciar y proteger tus cuentas e información.', w:'roxana' },
+    { i:'❓', t:'No sé qué necesito', a:'Orientación inicial', d:'Cuéntanos qué pasó y te derivamos con el especialista correcto.', w:'jose' }
+  ],
+  empresas: [
+    { i:'⚖️', t:'Riesgo penal o investigación a la empresa', a:'Penal empresarial', d:'Prevención y defensa ante delitos corporativos.', w:'roxana' },
+    { i:'📋', t:'Implementar compliance', a:'Compliance', d:'Programas de cumplimiento y prevención adaptados a tu organización.', w:'jose' },
+    { i:'🛡️', t:'Evaluar personal o riesgos de seguridad', a:'Seguridad y riesgos', d:'Poligrafía, diagnóstico de vulnerabilidades y seguridad digital.', w:'carlos' },
+    { i:'📈', t:'Crisis o estrategia institucional', a:'Estrategia política y gerencial', d:'Planes estratégicos, gestión de crisis y liderazgo.', w:'maria' },
+    { i:'👥', t:'Capacitar a mi equipo', a:'Desarrollo organizacional', d:'Clima laboral, prevención de riesgos y seguridad en aviación civil.', w:'carlos' },
+    { i:'🔍', t:'Due diligence o tema tributario', a:'Tributaria y due diligence', d:'Revisión legal y tributaria antes de invertir o asociarte.', w:'jose' }
+  ]
+};
+const waLink = txt => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt);
+const chips = document.getElementById('chips'), res = document.getElementById('result');
+let mode = 'personas';
+
+function renderChips(){
+  chips.innerHTML = '';
+  res.classList.remove('show');
+  cases[mode].forEach((c, k) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = '<span>' + c.i + '</span>' + c.t;
+    b.onclick = () => select(k, b);
+    chips.appendChild(b);
+  });
+  const sel = document.getElementById('f-area');
+  sel.length = 1;
+  cases[mode].forEach(c => sel.add(new Option(c.a)));
+}
+function select(k, btn){
+  const c = cases[mode][k], p = team[c.w];
+  chips.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('r-img').src = p.img;
+  document.getElementById('r-img').alt = p.n;
+  document.getElementById('r-area').textContent = c.a;
+  document.getElementById('r-title').textContent = c.t;
+  document.getElementById('r-desc').textContent = c.d;
+  document.getElementById('r-who').textContent = 'Te orienta: ' + p.n + ' · ' + p.r;
+  document.getElementById('r-wa').href = waLink('Hola J&K Asesores, necesito ayuda: ' + c.t + '.');
+  document.getElementById('f-area').value = c.a;
+  res.classList.add('show');
+}
+document.querySelectorAll('.toggle button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.toggle button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); mode = b.dataset.mode; renderChips();
+});
+renderChips();
+
+document.getElementById('team').innerHTML = Object.values(team).map(p =>
+  '<div class="member"><img src="' + p.img + '" alt="' + p.n + '" loading="lazy"><h3>' + p.n + '</h3><p>' + p.r + '</p>' +
+  '<a class="btn btn-line" target="_blank" rel="noopener" href="' + waLink('Hola, quisiera una consulta con ' + p.n + '.') + '">Consultar</a></div>'
+).join('');
+['wa-main','wa-bar'].forEach(id => document.getElementById(id).href = waLink('Hola J&K Asesores, quisiera hacer una consulta.'));
+</script>
+</body>
+</html>
