@@ -49,6 +49,15 @@
   .hero{padding:4rem 0 3rem}
   .hero h1{font-size:clamp(2.6rem,5.4vw,4.3rem);max-width:840px;font-weight:500}
   .hero h1 em{font-style:italic;color:var(--gold)}
+  /* Efecto de escritura: el texto ya ocupa su lugar final, solo se revela */
+  #tw{width:fit-content;max-width:100%}
+  .tw-line{display:block;text-align:justify;text-align-last:justify}
+  .tw-w{white-space:nowrap;position:relative}
+  .tw-c{opacity:0;transition:opacity .12s}
+  .tw-c.on{opacity:1}
+  .tw-caret{position:absolute;width:3px;height:.8em;margin-top:.22em;margin-left:3px;background:var(--gold);animation:twb .9s step-end infinite}
+  @keyframes twb{50%{opacity:0}}
+  @media (max-width:640px){ .tw-line{display:inline;text-align:left;text-align-last:left} }
   .hero .sub{font-size:1.1rem;margin:1rem 0 2rem}
   .toggle{display:inline-flex;background:#efebe2;border-radius:4px;padding:4px;margin-bottom:1.4rem}
   .toggle button{border:0;background:none;padding:.65rem 1.4rem;border-radius:3px;font-weight:600;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -161,7 +170,7 @@
 <section class="hero" id="ayuda">
   <div class="wrap">
     <span class="kicker">Asesoría legal y estratégica · Lima, Perú</span>
-    <h1>Cuéntanos qué necesitas resolver y te orientamos con el <em>especialista indicado</em></h1>
+    <h1 id="tw" aria-label="Cuéntanos qué necesitas resolver y te orientamos con el especialista indicado"><span class="tw-line">Cuéntanos qué necesitas</span> <span class="tw-line">resolver y te orientamos</span> <span class="tw-line">con el <em>especialista indicado</em></span></h1>
     <p class="sub">Elige tu situación. Te mostramos qué área te atiende y puedes escribirnos al instante, sin formularios largos.</p>
 
     <div class="toggle" role="tablist">
@@ -374,6 +383,36 @@ document.getElementById('team').innerHTML = Object.values(team).map(p =>
   '<a class="btn btn-line" target="_blank" rel="noopener" href="' + waLink('Hola, quisiera una consulta con ' + p.n + '.') + '">Consultar</a></div>'
 ).join('');
 ['wa-main','wa-bar'].forEach(id => document.getElementById(id).href = waLink('Hola J&K Asesores, quisiera hacer una consulta.'));
+
+// Efecto de escritura del titular
+(function(){
+  const h = document.getElementById('tw'); if (!h) return;
+  const chars = [];
+  const wrap = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span'); w.className = 'tw-w'; w.setAttribute('aria-hidden', 'true');
+        [...part].forEach(ch => { const c = document.createElement('span'); c.className = 'tw-c'; c.textContent = ch; w.appendChild(c); chars.push(c); });
+        frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) wrap(n);
+  });
+  wrap(h);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chars.forEach(c => c.classList.add('on')); return; }
+  const caret = document.createElement('span'); caret.className = 'tw-caret';
+  let i = 0;
+  const step = () => {
+    if (i >= chars.length) { setTimeout(() => caret.remove(), 2500); return; }
+    const c = chars[i++]; c.classList.add('on'); c.after(caret);
+    const endOfWord = c === c.parentNode.lastChild;
+    setTimeout(step, (endOfWord ? 110 : 45) + Math.random() * 35);
+  };
+  setTimeout(step, 500);
+})();
 </script>
 </body>
 </html>
