@@ -42,6 +42,7 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
   .logo{display:flex;align-items:center;gap:.8rem;color:#fff}
   .logo-mark{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--gold);font-size:1.15rem}
+  .logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);background:#000}
   .logo-txt b{display:block;font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em}
   .logo-txt span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#9fb0cc}
   nav ul{display:flex;gap:1.9rem;list-style:none}
@@ -51,7 +52,7 @@
   .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 
   /* Hero */
-  .hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#1d3c70 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#07142a 100%);color:#fff;overflow:hidden}
+  .hero{position:relative;background:linear-gradient(100deg,rgba(7,20,42,.96) 0%,rgba(10,26,51,.85) 45%,rgba(10,26,51,.55) 100%),url('https://jkasesores.com.pe/wp-content/uploads/2025/11/inicio.jpg') center/cover no-repeat;color:#fff;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
   .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:3.5rem;align-items:center;padding:6.5rem 0 7rem}
   .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin:1rem 0 1.4rem}
@@ -74,8 +75,8 @@
 
   /* Conócenos */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  .about-visual{position:relative;aspect-ratio:4/4.3;border-radius:24px;background:linear-gradient(150deg,var(--navy-3),var(--navy));overflow:hidden;display:flex;align-items:flex-end;padding:2.2rem;color:#fff}
-  .about-visual::after{content:"J&K";position:absolute;right:-1rem;top:-2.5rem;font-family:var(--serif);font-size:15rem;font-weight:700;color:rgba(255,255,255,.05)}
+  .about-visual{position:relative;aspect-ratio:4/4.3;border-radius:24px;background:linear-gradient(180deg,rgba(10,26,51,.15) 30%,rgba(7,20,42,.95) 100%),url('https://jkasesores.com.pe/wp-content/uploads/2025/11/inicio1.jpg') center/cover no-repeat;overflow:hidden;display:flex;align-items:flex-end;padding:2.2rem;color:#fff}
+  .about-visual::after{content:"";position:absolute;right:-1rem;top:-2.5rem;font-family:var(--serif);font-size:15rem;font-weight:700;color:rgba(255,255,255,.05)}
   .about-visual blockquote{position:relative;font-family:var(--serif);font-size:1.7rem;line-height:1.25;font-style:italic}
   .about-visual blockquote small{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;color:var(--gold-2);margin-top:1rem;letter-spacing:.12em;text-transform:uppercase}
   .checks{list-style:none;margin:1.6rem 0 2rem;display:grid;gap:.7rem}
@@ -101,7 +102,9 @@
   .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
   .member{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:.3s}
   .member:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(10,26,51,.4)}
-  .avatar{aspect-ratio:1/1.05;background:linear-gradient(160deg,var(--navy-3),var(--navy));display:grid;place-items:center;position:relative}
+  .avatar{aspect-ratio:1/1.05;background:linear-gradient(160deg,var(--navy-3),var(--navy));display:grid;place-items:center;position:relative;overflow:hidden}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .5s}
+  .member:hover .avatar img{transform:scale(1.05)}
   .avatar span{font-family:var(--serif);font-size:3.6rem;color:var(--gold-2);font-weight:600}
   .avatar small{position:absolute;bottom:.8rem;left:.8rem;font-size:.68rem;background:rgba(255,255,255,.1);color:#d5dcea;padding:.25rem .6rem;border-radius:99px}
   .member div.info{padding:1.2rem 1.3rem 1.4rem}
@@ -197,7 +200,7 @@
 <header>
   <div class="wrap nav">
     <a href="#inicio" class="logo">
-      <div class="logo-mark">J&amp;K</div>
+      <img class="logo-img" src="https://jkasesores.com.pe/wp-content/uploads/2026/06/cropped-LOGO-JK-ASESORES.png" alt="J&amp;K Asesores">
       <div class="logo-txt"><b>J&amp;K Asesores</b><span>Jurídico · Estratégico</span></div>
     </a>
     <nav id="nav">
@@ -334,10 +337,10 @@
       <p class="lead">Un equipo multidisciplinario que integra derecho, psicología organizacional y consultoría política.</p>
     </div>
     <div class="team-grid">
-      <div class="member reveal"><div class="avatar"><span>MT</span><small>Foto profesional</small></div><div class="info"><h3>María Alejandra Trujillo M.</h3><p>Consultora Política Internacional</p></div></div>
-      <div class="member reveal"><div class="avatar"><span>RC</span><small>Foto profesional</small></div><div class="info"><h3>Roxana Castro</h3><p>Abogada Penalista</p></div></div>
-      <div class="member reveal"><div class="avatar"><span>CF</span><small>Foto profesional</small></div><div class="info"><h3>Carlos Fernández</h3><p>Psicólogo Organizacional</p></div></div>
-      <div class="member reveal"><div class="avatar"><span>JF</span><small>Foto profesional</small></div><div class="info"><h3>José Luis Fernández Latorre</h3><p>Abogado Constitucionalista</p></div></div>
+      <div class="member reveal"><div class="avatar"><span>MT</span><img src="https://jkasesores.com.pe/wp-content/uploads/2026/07/Alejandra-Trujillo.png" alt="María Alejandra Trujillo" loading="lazy"></div><div class="info"><h3>María Alejandra Trujillo M.</h3><p>Consultora Política Internacional</p></div></div>
+      <div class="member reveal"><div class="avatar"><span>RC</span><img src="https://jkasesores.com.pe/wp-content/uploads/2026/07/Roxana-Castro.png" alt="Roxana Castro" loading="lazy"></div><div class="info"><h3>Roxana Castro</h3><p>Abogada Penalista</p></div></div>
+      <div class="member reveal"><div class="avatar"><span>CF</span><img src="https://jkasesores.com.pe/wp-content/uploads/2026/07/Carlos-Fernandez.png" alt="Carlos Fernández" loading="lazy"></div><div class="info"><h3>Carlos Fernández</h3><p>Psicólogo Organizacional</p></div></div>
+      <div class="member reveal"><div class="avatar"><span>JF</span><img src="https://jkasesores.com.pe/wp-content/uploads/2026/07/JoseLuis-Fernandez.png" alt="José Luis Fernández Latorre" loading="lazy"></div><div class="info"><h3>José Luis Fernández Latorre</h3><p>Abogado Constitucionalista</p></div></div>
     </div>
   </div>
 </section>
@@ -422,7 +425,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a href="#inicio" class="logo" style="margin-bottom:1rem"><div class="logo-mark">J&amp;K</div><div class="logo-txt"><b>J&amp;K Asesores</b><span>Jurídico · Estratégico</span></div></a>
+      <a href="#inicio" class="logo" style="margin-bottom:1rem"><img class="logo-img" src="https://jkasesores.com.pe/wp-content/uploads/2026/06/cropped-LOGO-JK-ASESORES.png" alt="J&amp;K Asesores"><div class="logo-txt"><b>J&amp;K Asesores</b><span>Jurídico · Estratégico</span></div></a>
       <p>Firma jurídica y de consultoría empresarial. Soluciones legales y estratégicas para empresas y personas.</p>
     </div>
     <div><h4>Firma</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#cultura">Cultura</a></li><li><a href="#">Doing Business</a></li></ul></div>
